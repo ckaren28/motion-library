@@ -76,10 +76,10 @@ function InchwormTabs() {
 }
 
 const ITEMS = [
-  { title: 'Wool crepe', meta: 'Charcoal · 140 cm', hue: '#5b6b8c' },
-  { title: 'Silk noil', meta: 'Bone · 112 cm', hue: '#c9b79c' },
-  { title: 'Cotton drill', meta: 'Tomato · 150 cm', hue: '#f04a2e' },
-  { title: 'Linen canvas', meta: 'Oat · 148 cm', hue: '#8f8a7a' },
+  { title: 'Kyoto', meta: 'Apr 3 – 9 · 6 nights', hue: '#5b6b8c' },
+  { title: 'Lisbon', meta: 'May 12 – 16 · 4 nights', hue: '#c9b79c' },
+  { title: 'Oaxaca', meta: 'Oct 28 – Nov 2 · 5 nights', hue: '#f04a2e' },
+  { title: 'Mexico City', meta: 'Dec 18 – 22 · 4 nights', hue: '#8f8a7a' },
 ];
 
 // List to detail. The card itself becomes the page: it grows from where it
@@ -159,7 +159,7 @@ function ListToDetail() {
   return (
     <div ref={frame} className="phone">
       <div ref={list} className="ltd-list" inert={openIdx !== null}>
-        <div className="phone-title">Swatches</div>
+        <div className="phone-title">Trips</div>
         {ITEMS.map((it, i) => (
           <button
             key={it.title}

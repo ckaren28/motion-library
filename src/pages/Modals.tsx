@@ -4,7 +4,12 @@ import { useSpring, useSpringEffect } from '../motion/SpringValue';
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
-/** Tracks pointer velocity over the last ~80 ms, in px/s. */
+/**
+ * Pointer velocity in px/s, measured across the last ~100 ms. Two events a
+ * millisecond apart can report thousands of px/s from a 3 px wobble, so
+ * nothing is reported until the samples span at least 24 ms, and the result
+ * is capped. That noise was what sent the sheet to the bottom on release.
+ */
 function velocityTracker() {
   let pts: { t: number; y: number }[] = [];
   return {
@@ -14,21 +19,23 @@ function velocityTracker() {
     add(y: number) {
       const t = performance.now();
       pts.push({ t, y });
-      pts = pts.filter((p) => t - p.t < 80);
+      pts = pts.filter((p) => t - p.t < 100);
     },
     get() {
       if (pts.length < 2) return 0;
       const a = pts[0];
       const b = pts[pts.length - 1];
-      return ((b.y - a.y) / Math.max(1, b.t - a.t)) * 1000;
+      if (b.t - a.t < 24) return 0;
+      const v = ((b.y - a.y) / (b.t - a.t)) * 1000;
+      return Math.max(-2600, Math.min(2600, v));
     },
   };
 }
 
 const TILES = [
-  { title: 'Linen study', hue: '#f04a2e' },
-  { title: 'Night print', hue: '#5b6b8c' },
-  { title: 'Paper weight', hue: '#c9b79c' },
+  { title: 'Kyoto', hue: '#f04a2e' },
+  { title: 'Lisbon', hue: '#5b6b8c' },
+  { title: 'Oaxaca', hue: '#c9b79c' },
 ];
 
 // The modal opens out of the tile that was clicked and goes back into it.
@@ -128,6 +135,7 @@ function OriginModal() {
   };
   const onMove = (e: React.PointerEvent) => {
     if (!dragging.current) return;
+    if (e.buttons === 0) return onUp();
     vel.current.add(e.clientY);
     const raw = e.clientY - dragging.current.startY;
     // Down follows the finger; up resists, since there's nowhere to go.
@@ -201,7 +209,7 @@ function SnapSheet() {
   const el = useRef<HTMLDivElement>(null);
   const dim = useRef<HTMLDivElement>(null);
   const vel = useRef(velocityTracker());
-  const drag = useRef<{ start: number; origin: number } | null>(null);
+  const drag = useRef<{ start: number; origin: number; moving: boolean } | null>(null);
 
   useSpringEffect(y, (v) => {
     if (el.current) el.current.style.transform = `translateY(${v}px)`;
@@ -218,23 +226,35 @@ function SnapSheet() {
     return SNAPS.full - (1 - 1 / (over / 160 + 1)) * 160; // resists harder the further it goes
   };
 
+  // A press only becomes a drag after it moves 4 px, so a click on the sheet
+  // never throws it. If the button is no longer held (a release that landed
+  // outside the window), the drag ends instead of following the cursor.
   const onDown = (e: React.PointerEvent) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    drag.current = { start: e.clientY, origin: y.x };
+    drag.current = { start: e.clientY, origin: y.x, moving: false };
     vel.current.reset(e.clientY);
-    y.stop();
   };
   const onMove = (e: React.PointerEvent) => {
-    if (!drag.current) return;
+    const d = drag.current;
+    if (!d) return;
+    if (e.buttons === 0) return onUp();
     vel.current.add(e.clientY);
-    y.jump(rubber(drag.current.origin + e.clientY - drag.current.start));
+    if (!d.moving) {
+      if (Math.abs(e.clientY - d.start) < 4) return;
+      d.moving = true;
+      d.start = e.clientY;
+      d.origin = y.x;
+      y.stop();
+    }
+    y.jump(rubber(d.origin + e.clientY - d.start));
   };
   const onUp = () => {
-    if (!drag.current) return;
+    const d = drag.current;
     drag.current = null;
+    if (!d || !d.moving) return;
     const v = vel.current.get();
     const projected = y.x + v * 0.18; // where the flick was heading
-    const targets = Object.values(SNAPS);
+    const targets = [SNAPS.peek, SNAPS.half, SNAPS.full, SNAPS.closed];
     const nearest = targets.reduce((a, b) => (Math.abs(b - projected) < Math.abs(a - projected) ? b : a));
     y.v = v;
     y.set(nearest);
@@ -243,14 +263,14 @@ function SnapSheet() {
   return (
     <div className="phone" style={{ height: H }}>
       <div className="phone-content">
-        <div className="phone-title">Fabric</div>
+        <div className="phone-title">Lisbon</div>
         <div className="phone-blocks">
           <span />
           <span />
           <span />
           <span />
         </div>
-        <button className="ghost phone-open" onClick={() => y.set(SNAPS.half)}>
+        <button className="ghost phone-open" onClick={() => y.set(y.target < SNAPS.peek ? SNAPS.closed : SNAPS.half)}>
           Details
         </button>
       </div>
@@ -267,7 +287,7 @@ function SnapSheet() {
         <h3>Details</h3>
         <p>Drag me. Three resting points: peek, half, full. Past the top it stretches and pulls back.</p>
         <div className="snap-rows">
-          {['Width', 'Weight', 'Fiber', 'Care'].map((r) => (
+          {['Dates', 'Flights', 'Stay', 'Notes'].map((r) => (
             <div key={r}>
               <span>{r}</span>
               <i />

@@ -1,14 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { dampingRatio, sample, toCSS } from '../motion/spring';
 import { useSpring, useSpringEffect } from '../motion/SpringValue';
-import {
-  reducedMotion,
-  TOKEN_INFO,
-  tokens,
-  useReducedMotion,
-  useTokens,
-  type TokenName,
-} from '../motion/tokens';
+import { TOKEN_INFO, tokens, useTokens, type TokenName } from '../motion/tokens';
 
 const NAMES = Object.keys(TOKEN_INFO) as TokenName[];
 const W = 360;
@@ -67,7 +60,6 @@ function Preview({ name }: { name: TokenName }) {
 
 export function Tuner() {
   const all = useTokens();
-  const reduced = useReducedMotion();
   const [name, setName] = useState<TokenName>('settle');
   const [copied, setCopied] = useState(false);
   const s = all[name];
@@ -151,14 +143,6 @@ export function Tuner() {
         </div>
       </div>
 
-      <label className="toggle">
-        <input
-          type="checkbox"
-          checked={reduced}
-          onChange={(e) => reducedMotion.set(e.target.checked ? true : null)}
-        />
-        Reduce motion
-      </label>
     </section>
   );
 }
