@@ -4,6 +4,7 @@ import { Menus } from './pages/Menus';
 import { Tooltips } from './pages/Tooltips';
 import { Modals } from './pages/Modals';
 import { Transitions } from './pages/Transitions';
+import { Changes } from './pages/Changes';
 import { Tuner } from './components/Tuner';
 import { reducedMotion, useReducedMotion } from './motion/tokens';
 import { useSpring, useSpringEffect } from './motion/SpringValue';
@@ -13,6 +14,7 @@ const PAGES = [
   { id: 'tooltips', title: 'Tooltips', Page: Tooltips },
   { id: 'modals', title: 'Modals', Page: Modals },
   { id: 'transitions', title: 'Transitions', Page: Transitions },
+  { id: 'changes', title: 'Changes', Page: Changes },
 ];
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -127,7 +129,7 @@ export default function App() {
           <h2>Springs</h2>
           <button className="ghost" onClick={() => setTuning(false)}>Close</button>
         </div>
-        <p className="sp-line">Every element in the library names one of these five springs. Change one and everything using it changes, on every page.</p>
+        <p className="sp-line">Five springs drive every element. Change one and it changes everywhere.</p>
         <label className="toggle sp-reduce">
           <input type="checkbox" checked={reduced}
             onChange={(e) => reducedMotion.set(e.target.checked ? true : null)} />

@@ -109,14 +109,14 @@ export function Tooltips() {
       <div className="grid">
         <Specimen
           name="Cold every time"
-          why="The usual version, for comparison. Every button makes you wait again, and the tip blinks out and back between neighbors. Run the cursor along the row."
+          why="The usual version: every button makes you wait again."
           tokens={['settle']}
         >
           <Toolbar warm={false} />
         </Specimen>
         <Specimen
           name="Warm after the first"
-          why="The first tip waits, so passing over the toolbar doesn't spray labels. Once one is showing, the toolbar is warm: the tip slides to each neighbor with no delay, and stays warm briefly after you leave. It grows out of its arrow at 96%, never from nothing."
+          why="The first tip waits. After that it slides straight to each neighbor."
           tokens={['settle', 'snappy']}
         >
           <Toolbar warm />

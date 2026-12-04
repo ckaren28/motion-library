@@ -203,14 +203,14 @@ export function Transitions() {
       <div className="grid">
         <Specimen
           name="Indicator that stretches"
-          why="The edge facing where you're going leaves first and the other follows 70 ms later on a softer spring. The bar stretches toward the new tab and pulls itself in, so the direction of travel is visible."
+          why="The leading edge moves first, so you can see which way it went."
           tokens={['snappy', 'settle']}
         >
           <InchwormTabs />
         </Specimen>
         <Specimen
           name="The card becomes the page"
-          why="The detail view grows out of the card you tapped, from its exact position, while the list steps back behind it. Back reverses it into the same spot, so your place in the list is never lost."
+          why="The detail grows out of the card and shrinks back into it."
           tokens={['settle', 'snappy']}
         >
           <ListToDetail />

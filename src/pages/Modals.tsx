@@ -306,7 +306,7 @@ export function Modals() {
       <div className="grid">
         <Specimen
           name="Back where it came from"
-          why="The modal grows out of the tile you clicked, and closing returns it there, so you can see what you were looking at. Pull it down and it follows your finger; let go fast enough and that speed carries it out."
+          why="Opens from the tile you clicked. Flick it down to close."
           tokens={['settle', 'snappy']}
           wide
         >
@@ -314,7 +314,7 @@ export function Modals() {
         </Specimen>
         <Specimen
           name="Sheet with resting points"
-          why="Three heights: peek, half, full. On release it goes where the flick was heading, not where the finger stopped, so a quick flick from peek reaches full. Pulled past the top, it stretches with resistance and settles back."
+          why="Rests at peek, half or full, wherever the flick was heading."
           tokens={['settle']}
         >
           <SnapSheet />

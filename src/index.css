@@ -269,3 +269,11 @@ button:disabled { cursor: default; }
 /* With the drawer at the bottom the page moves up, so its button moves to the page's bottom edge to stay in view. */
 .side-bottom .mini-bar { position: absolute; right: 22px; bottom: 18px; }
 .side-bottom .mini-title { margin-top: 0; }
+
+/* ── Changes ── */
+.changes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); max-width: 760px; }
+.change { display: grid; grid-template-columns: 200px 1fr; column-gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.change h2 { grid-row: span 2; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.1; }
+.change p { margin: 0 0 4px; color: var(--body); font-size: 15px; line-height: 1.5; display: grid; grid-template-columns: 52px 1fr; }
+.change em { font-style: normal; font-size: 12px; color: var(--muted); padding-top: 2px; }
+@media (max-width: 640px) { .change { grid-template-columns: 1fr; } .change h2 { grid-row: auto; margin-bottom: 8px; } }

@@ -218,7 +218,6 @@ function Dropdown() {
           ))}
         </div>
       </div>
-      <p className="dd-hint">Drag the button toward an edge, then open it.</p>
     </div>
   );
 }
@@ -385,21 +384,21 @@ export function Menus() {
       <div className="grid">
         <Specimen
           name="Dropdown from its trigger"
-          why="Opens toward whichever side has room: near the bottom it opens upward, near the right edge it lines up with the button's right side. It scales from the corner it is attached to, so it reads as coming out of the button. Items arrive 24 ms apart; on close they leave together and faster, because nobody waits to watch a menu go away."
+          why="Drag it near an edge and it opens toward the side with room."
           tokens={['settle', 'snappy']}
         >
           <Dropdown />
         </Specimen>
         <Specimen
           name="Highlight that follows"
-          why="One pill slides between links instead of each link lighting up on its own. The eye follows a single object. When the cursor leaves, the pill returns to the current page, so it always says where you are."
+          why="One pill slides between links and returns to the current page."
           tokens={['snappy']}
         >
           <PillNav />
         </Specimen>
         <Specimen
           name="Drawer that pushes the page"
-          why="Pick the edge it comes from. The page always moves away from the drawer and recedes instead of being covered, so you never lose where you were. The links follow the drawer in, one by one, and they work. The same three lines become the close button."
+          why="Pick an edge. The page moves aside instead of being covered."
           tokens={['gentle', 'settle', 'snappy']}
           wide
         >
