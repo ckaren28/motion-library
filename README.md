@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# Motion library
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Menus, tooltips, modals and transitions running on one small spring engine, with no animation library.
 
-Currently, two official plugins are available:
+Live: [karendettmar.com/demos/motion-study](https://karendettmar.com/demos/motion-study/index.html)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How it works
 
-## React Compiler
+- `src/motion/spring.ts` steps a damped spring (stiffness, damping, mass).
+- `src/motion/SpringValue.ts` animates a number toward a target and keeps its velocity when the target changes, so interrupted motion stays continuous. It writes to the DOM directly instead of re-rendering React.
+- `src/motion/tokens.ts` defines five springs (snappy, settle, gentle, exact, alert). Every element names one, so retuning a token retunes everything that uses it. The Springs panel tunes them live and exports a CSS `linear()` easing.
+- Reduce motion follows the OS setting, and the Springs panel can override it for every page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What changed after review
 
-## Expanding the Oxlint configuration
+The Changes page in the library lists what I changed after using the first version.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Run it
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Built with Claude Code. Design direction and review by Karen Dettmar.
