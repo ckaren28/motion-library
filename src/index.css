@@ -11,8 +11,8 @@
   --border: rgba(17, 17, 17, 0.12);
   --print: #e6e4de;
   --hover-border: rgba(17, 17, 17, 0.32);
-  --font-display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   color-scheme: light;
   font-family: var(--font-body);
   background: var(--deep);
