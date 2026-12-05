@@ -76,10 +76,10 @@ function InchwormTabs() {
 }
 
 const ITEMS = [
-  { title: 'Kyoto', meta: 'Apr 3 – 9 · 6 nights', hue: '#5b6b8c' },
-  { title: 'Lisbon', meta: 'May 12 – 16 · 4 nights', hue: '#c9b79c' },
-  { title: 'Oaxaca', meta: 'Oct 28 – Nov 2 · 5 nights', hue: '#f04a2e' },
-  { title: 'Mexico City', meta: 'Dec 18 – 22 · 4 nights', hue: '#8f8a7a' },
+  { title: 'Kyoto', meta: 'Apr 3 – 9 · 6 nights', hue: '#111111' },
+  { title: 'Lisbon', meta: 'May 12 – 16 · 4 nights', hue: '#d9d6cc' },
+  { title: 'Oaxaca', meta: 'Oct 28 – Nov 2 · 5 nights', hue: '#2448ff' },
+  { title: 'Mexico City', meta: 'Dec 18 – 22 · 4 nights', hue: '#a9a69c' },
 ];
 
 // List to detail. The card itself becomes the page: it grows from where it

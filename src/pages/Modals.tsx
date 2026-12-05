@@ -33,9 +33,9 @@ function velocityTracker() {
 }
 
 const TILES = [
-  { title: 'Kyoto', hue: '#f04a2e' },
-  { title: 'Lisbon', hue: '#5b6b8c' },
-  { title: 'Oaxaca', hue: '#c9b79c' },
+  { title: 'Kyoto', hue: '#2448ff' },
+  { title: 'Lisbon', hue: '#111111' },
+  { title: 'Oaxaca', hue: '#d9d6cc' },
 ];
 
 // The modal opens out of the tile that was clicked and goes back into it.
