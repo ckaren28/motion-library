@@ -283,3 +283,9 @@ button:disabled { cursor: default; }
 /* Grotesk display weights for the spec-sheet theme */
 .ix-link, .mini-link, .mini-title, .phone-title { font-weight: 600; letter-spacing: -0.03em; }
 .tab.active { background: var(--ink); color: var(--raised); }
+
+.about-row .about-text { display: block; grid-template-columns: none; }
+.about-row .about-text p { display: block; margin: 0 0 8px; }
+.about-row .about-text strong { color: var(--ink); font-weight: 600; }
+.about-foot { margin-top: 28px; font-size: 14px; color: var(--muted); }
+.about-foot a { color: var(--ink); }

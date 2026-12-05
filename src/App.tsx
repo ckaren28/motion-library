@@ -5,6 +5,7 @@ import { Tooltips } from './pages/Tooltips';
 import { Modals } from './pages/Modals';
 import { Transitions } from './pages/Transitions';
 import { Changes } from './pages/Changes';
+import { About } from './pages/About';
 import { Tuner } from './components/Tuner';
 import { reducedMotion, useReducedMotion } from './motion/tokens';
 import { useSpring, useSpringEffect } from './motion/SpringValue';
@@ -15,6 +16,7 @@ const PAGES = [
   { id: 'modals', title: 'Modals', Page: Modals },
   { id: 'transitions', title: 'Transitions', Page: Transitions },
   { id: 'changes', title: 'Changes', Page: Changes },
+  { id: 'about', title: 'About', Page: About },
 ];
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
