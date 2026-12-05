@@ -13,7 +13,7 @@ export function PageHead({ title, line }: { title: string; line: string }) {
 export function Specimen({
   name,
   why,
-  tokens,
+  tokens: _tokens,
   wide,
   children,
 }: {
@@ -29,13 +29,7 @@ export function Specimen({
       <div className="spec-meta">
         <h2>{name}</h2>
         <p>{why}</p>
-        <div className="chips">
-          {tokens.map((t) => (
-            <span key={t} className="chip">
-              {t}
-            </span>
-          ))}
-        </div>
+        {/* Spring names are kept in the data (tokens) but not shown: as tags they read as generated (her note, Dec 4). */}
       </div>
     </article>
   );
